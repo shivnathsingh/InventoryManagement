@@ -4,6 +4,8 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.concurrent.locks.Lock;
+import java.util.concurrent.locks.ReentrantLock;
 
 /*
 
@@ -22,9 +24,10 @@ public class Synchronization {
     {
 
         IntVal intVal=new IntVal(0);
+        Lock lc=new ReentrantLock();
         ExecutorService es=Executors.newCachedThreadPool();
-        Adder ad=new Adder(intVal);
-        Subtractor sb=new Subtractor(intVal);
+        Adder ad=new Adder(intVal,lc);
+        Subtractor sb=new Subtractor(intVal,lc);
         Future<Void> adder=es.submit(ad);
         Future<Void> sub=es.submit(sb);
         adder.get();
