@@ -1,11 +1,13 @@
 package Synchronization;
 
+import java.util.concurrent.atomic.AtomicInteger;
+
 public class IntVal {
 
-    public int val;
+    public AtomicInteger val;
     public IntVal(int x)
     {
-        this.val=x;
+       val = new AtomicInteger(x);
     }
 
 }

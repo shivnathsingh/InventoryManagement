@@ -18,12 +18,13 @@ public class Subtractor implements Callable<Void> {
         for(int i=1;i<=10000;i++)
         {
             try{
-                lc.lock();
-                intVal.val--;
+                //lc.lock();
+//                intVal.val--;
+                intVal.val.decrementAndGet();
             }
 
             finally{
-                lc.unlock();
+               // lc.unlock();
         }
 
         }
